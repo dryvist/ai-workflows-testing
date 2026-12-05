@@ -11,9 +11,8 @@ manages `package.json` and pinned action SHAs.
 ## Editing agent wiring
 
 - Each `agents/<name>.yaml` names its prompt body by `repo` + `path` in
-  `dryvist/ai-llm-prompts`, pinned to a ref. `PROMPTS_REF` (repo root) is the
-  single ref every wiring file and every workflow checkout uses — change it
-  in one place.
+  `jpe-ai-agents/ai-llm-prompts`. The `render-drift` job in
+  `.github/workflows/ci-gate.yml` checks that catalog out at the ref it names.
 - Never hand-edit a `dist/` file. Run `bun run render` and commit the result;
   CI's `render-drift` job fails on any difference.
 - `perf-debug` renders to `dist/claude/local-agents/`, not

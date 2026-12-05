@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renders each agents/<name>.yaml wiring file, plus its instruction body
-// (checked out separately from dryvist/ai-llm-prompts, see PROMPTS_REF),
+// (checked out separately from jpe-ai-agents/ai-llm-prompts),
 // into per-harness outputs under dist/. CI's render-drift job re-runs this
 // and fails on any diff — see .github/workflows/ci-gate.yml.
 //
