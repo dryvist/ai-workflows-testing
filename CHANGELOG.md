@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/dryvist/ai-workflows-testing/compare/v0.4.0...v0.4.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* read the prompt catalog at its major version tag ([#51](https://github.com/dryvist/ai-workflows-testing/issues/51)) ([b780133](https://github.com/dryvist/ai-workflows-testing/commit/b780133883aa9a0fd6163920fe9ab5eac55188ff))
+
 ## [0.4.0](https://github.com/dryvist/ai-workflows-testing/compare/v0.3.1...v0.4.0) (2026-11-01)
 
 
