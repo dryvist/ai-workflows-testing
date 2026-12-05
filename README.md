@@ -8,7 +8,7 @@ testing agents.
 
 - `agents/*.yaml` — one wiring file per agent (prompt reference, tools,
   model tier, skills, MCP). Instruction bodies themselves live in
-  `dryvist/ai-llm-prompts` (`automation/testing/<agent>.md`), pinned by ref.
+  `jpe-ai-agents/ai-llm-prompts` (`automation/testing/<agent>.md`), read at its `v1` tag.
 - `scripts/render.mjs` — renders each agent's wiring + body into
   `dist/claude/`, `dist/codex/` and `dist/skills/` for the three harnesses
   (Claude Code, Codex, Agy). CI fails if `dist/` drifts from a fresh render.
@@ -32,15 +32,22 @@ testing agents.
 | `perf-debug` | Chrome DevTools MCP performance traces | sonnet | local only (plugin agents ignore `mcpServers`) |
 | `explorer` | exploratory, non-gating Browser Use runs | sonnet | plugin |
 
-## Rendering locally
+## Installation
 
 ```sh
 bun install
-bun run render --prompts-dir <checkout of dryvist/ai-llm-prompts>
+```
+
+## Usage
+
+Render the agent files locally:
+
+```sh
+bun run render --prompts-dir <checkout of jpe-ai-agents/ai-llm-prompts at v1>
 git diff --exit-code dist/   # same check CI's render-drift job runs
 ```
 
-## Using the reusable workflows
+Call a reusable workflow from a target repository:
 
 ```yaml
 jobs:
