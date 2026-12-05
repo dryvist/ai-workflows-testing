@@ -8,7 +8,8 @@ testing agents.
 
 - `agents/*.yaml` — one wiring file per agent (prompt reference, tools,
   model tier, skills, MCP). Instruction bodies themselves live in
-  `jpe-ai-agents/ai-llm-prompts` (`automation/testing/<agent>.md`), read at its `v1` tag.
+  `jpe-ai-agents/ai-llm-prompts` (`automation/testing/<agent>.md`), read at the
+  ref that `ci-gate.yml` names.
 - `scripts/render.mjs` — renders each agent's wiring + body into
   `dist/claude/`, `dist/codex/` and `dist/skills/` for the three harnesses
   (Claude Code, Codex, Agy). CI fails if `dist/` drifts from a fresh render.
@@ -43,7 +44,7 @@ bun install
 Render the agent files locally:
 
 ```sh
-bun run render --prompts-dir <checkout of jpe-ai-agents/ai-llm-prompts at v1>
+bun run render --prompts-dir <checkout of jpe-ai-agents/ai-llm-prompts>
 git diff --exit-code dist/   # same check CI's render-drift job runs
 ```
 

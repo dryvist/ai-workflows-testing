@@ -12,7 +12,7 @@ manages `package.json` and pinned action SHAs.
 
 - Each `agents/<name>.yaml` names its prompt body by `repo` + `path` in
   `jpe-ai-agents/ai-llm-prompts`. The `render-drift` job in
-  `.github/workflows/ci-gate.yml` checks that catalog out at its `v1` tag.
+  `.github/workflows/ci-gate.yml` checks that catalog out at the ref it names.
 - Never hand-edit a `dist/` file. Run `bun run render` and commit the result;
   CI's `render-drift` job fails on any difference.
 - `perf-debug` renders to `dist/claude/local-agents/`, not
