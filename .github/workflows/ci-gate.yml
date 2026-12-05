@@ -1,16 +1,7 @@
-name: Tests
+name: CI Gate
 
 on:
   pull_request:
-    paths:
-      - "agents/**"
-      - "scripts/**"
-      - "tests/**"
-      - "specs/**"
-      - "dist/**"
-      - "package.json"
-      - "tsconfig.json"
-      - ".github/workflows/tests.yml"
   push:
     branches: [main, develop]
     paths:
@@ -21,7 +12,7 @@ on:
       - "dist/**"
       - "package.json"
       - "tsconfig.json"
-      - ".github/workflows/tests.yml"
+      - ".github/workflows/ci-gate.yml"
   workflow_dispatch:
 
 concurrency:
@@ -98,3 +89,15 @@ jobs:
 
       - name: Fail on drift
         run: git diff --exit-code dist/
+
+  gate:
+    needs: [unit-tests, typecheck, specialist-acceptance-fixtures, render-drift]
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: read
+      # The shared gate's queue watchdog cancels stuck sibling jobs.
+      actions: write
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      profile: docs
