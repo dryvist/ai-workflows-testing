@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/dryvist/ai-workflows-testing/compare/v0.4.1...v0.4.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** run the merge gate on every result ([#53](https://github.com/dryvist/ai-workflows-testing/issues/53)) ([c7989a6](https://github.com/dryvist/ai-workflows-testing/commit/c7989a67746bee2dbea5dec5b2060257858fac81))
+
 ## [0.4.1](https://github.com/dryvist/ai-workflows-testing/compare/v0.4.0...v0.4.1) (2026-12-05)
 
 
